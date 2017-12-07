@@ -244,4 +244,20 @@ function your_rbm_fh_prefix_do_field_html( $args = array() ) {
 function your_rbm_fh_prefix_do_field_repeater( $args = array() ) {
 	your_rbm_fh_prefix_fieldhelpers()->fields->do_field_repeater( $args['name'], $args );
 }
+
+/**
+ * Outputs a String if a Callback Function does not exist for an Options Page Field
+ *
+ * @since {{VERSION}}
+ *
+ * @param array $args
+ */
+function your_rbm_fh_prefix_missing_callback( $args ) {
+	
+	printf( 
+		_x( 'A callback function called "your_rbm_fh_prefix_do_field_%s" does not exist.', '%s is the Field Type', <YOUR_TEXT_DOMAIN> ),
+		$args['type']
+	);
+		
+}
 ```
