@@ -13,8 +13,8 @@ add_filter( 'your_plugin_settings', '_add_settings_sections' );
 function _create_rbm_fh_options_page() {
 	
 	add_options_page(
-		__( 'Field Helpers Options Test', 'field-helpers-test' ), // Page Title
-		__( 'Field Helpers Options Test', 'field-helpers-test' ), // Menu Title
+		__( 'Field Helpers Options Test', <YOUR_TEXT_DOMAIN> ), // Page Title
+		__( 'Field Helpers Options Test', <YOUR_TEXT_DOMAIN> ), // Menu Title
 		'manage_options', // Capability
 		'field-helpers-test', // Slug
 		'_rbm_fh_options_page'
@@ -154,24 +154,24 @@ function _add_settings_sections( $settings_sections = array() ) {
 	$settings_sections = array(
 		'field-helpers-test' => array(
 			'main' => array(
-				'tab_label' => __( 'General', 'field-helpers-test' ),
-				'label' => __( 'General Settings', 'field-helpers-test' ),
+				'tab_label' => __( 'General', <YOUR_TEXT_DOMAIN> ),
+				'label' => __( 'General Settings', <YOUR_TEXT_DOMAIN> ),
 				'fields' => array(
 					'text_field' => array(
 						'type' => 'text',
-						'label' => __( 'Main Text Field', 'field-helpers-test' ),
+						'label' => __( 'Main Text Field', <YOUR_TEXT_DOMAIN> ),
 						'args' => array(
 						)
 					),
 				),
 			),
 			'not-main' => array(
-				'tab_label' => __( 'Other', 'field-helpers-test' ),
-				'label' => __( 'Other Settings', 'field-helpers-test' ),
+				'tab_label' => __( 'Other', <YOUR_TEXT_DOMAIN> ),
+				'label' => __( 'Other Settings', <YOUR_TEXT_DOMAIN> ),
 				'fields' => array(
 					'text_field_not_main' => array(
 						'type' => 'text',
-						'label' => __( 'Not Main Text Field', 'field-helpers-test' ),
+						'label' => __( 'Not Main Text Field', <YOUR_TEXT_DOMAIN> ),
 						'args' => array(
 						)
 					),
