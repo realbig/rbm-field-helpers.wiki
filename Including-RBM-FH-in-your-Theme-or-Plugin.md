@@ -1,3 +1,5 @@
+**If your site previously had RBM FH <=v1.3.9 active as a plugin, ensure to disable it**
+
 1. Add this submodule as a Git Submodule to your Theme/Plugin or otherwise download the ZIP from the Releases Tab.
     - To add it as a Submodule, run:
       - `git submodule add https://github.com/realbig/rbm-field-helpers.git ./whatever/path/you/want`
