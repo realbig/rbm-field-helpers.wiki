@@ -181,3 +181,31 @@ function rbm_fh_save_term_meta( $term_id ) {
 
 }
 ```
+
+To make the any Field Descriptions look more "native", you will want to add the following under `rbm-field-helpers/fields/views.php` as a template override in your Plugin/Theme:
+
+```
+<?php
+/**
+ * Field Description.
+ *
+ * @since 1.4.0
+ * @updated 1.4.0
+ *
+ * @var string $type
+ * @var array $args
+ * @var string $name
+ * @var mixed $value
+ */
+
+defined( 'ABSPATH' ) || die();
+?>
+
+<?php if ( $args['description'] ) : ?>
+
+    <div class="fieldhelpers-field-description">
+		    <p class="description"><?php echo $args['description']; ?></p>
+    </div>
+
+<?php endif; ?>
+```
