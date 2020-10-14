@@ -1,4 +1,4 @@
-This example was specifically written for the built-in `category` Taxonomy. Look at the following Actions to modify this for our Taxonomies:
+This example was specifically written for the built-in `category` Taxonomy. Look at the following Actions to modify this for other Taxonomies:
 
 - https://developer.wordpress.org/reference/hooks/taxonomy_edit_form_fields/
 - https://developer.wordpress.org/reference/hooks/taxonomy_add_form_fields/
