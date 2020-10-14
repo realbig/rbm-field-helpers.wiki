@@ -18,8 +18,8 @@ function rbm_fh_category_extra_meta_register() {
 
     add_settings_section(
         'main', // Settings Section
-		__return_null(),
-		__return_null(),
+	__return_null(),
+	__return_null(),
         'rbm-fh-category', // Page Slug.
     );
 
