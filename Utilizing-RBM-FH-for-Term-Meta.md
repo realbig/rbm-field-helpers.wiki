@@ -1,3 +1,4 @@
+```
 <?php
 
 /**
@@ -159,3 +160,4 @@ function rbm_fh_save_term_meta( $term_id ) {
     }
 
 }
+```
