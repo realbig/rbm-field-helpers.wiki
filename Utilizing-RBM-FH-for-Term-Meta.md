@@ -206,7 +206,7 @@ defined( 'ABSPATH' ) || die();
 <?php if ( $args['description'] ) : ?>
 
     <div class="fieldhelpers-field-description">
-		    <p class="description"><?php echo $args['description']; ?></p>
+        <p class="description"><?php echo $args['description']; ?></p>
     </div>
 
 <?php endif; ?>
