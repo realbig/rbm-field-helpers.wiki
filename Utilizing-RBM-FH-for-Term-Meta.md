@@ -19,7 +19,7 @@ function rbm_fh_category_extra_meta_register() {
     $fields = array(
         array(
             'name' => 'color',
-            'settings_label' => __( 'Category Color', 'rbm-fh-theme' ),
+            'settings_label' => __( 'Category Color', <YOUR_TEXT_DOMAIN> ),
             'type' => 'colorpicker',
         )
     );
@@ -33,7 +33,7 @@ function rbm_fh_category_extra_meta_register() {
             'option_field' => true, // We're saving as Term Meta manually, but this will stop the Post Meta-related stuff from firing off
         ) );
         
-        $callback = ( is_callable( 'rbm_fh_do_field_' . $field['type'] ) ? 'rbm_fh_do_field_' . $field['type'] : ( ( is_callable( 'rbm_fh_missing_callback' ) ? 'rbm_fh_missing_callback' : '' ) ) );
+        $callback = ( is_callable( 'your_rbm_fh_prefix_do_field_' . $field['type'] ) ? 'your_rbm_fh_prefix_do_field_' . $field['type'] : ( ( is_callable( 'your_rbm_fh_prefix_missing_callback' ) ? 'your_rbm_fh_prefix_missing_callback' : '' ) ) );
         
         add_settings_field(
             $field['name'],
@@ -45,8 +45,6 @@ function rbm_fh_category_extra_meta_register() {
         );
         
     }
-    
-    register_setting( 'rbm-fh-category', 'rbm-fh-category' );
 
 }
 
@@ -61,7 +59,7 @@ function rbm_fh_category_extra_meta_fields() {
     $fields = array(
         array(
             'name' => 'color',
-            'settings_label' => __( 'Category Color', 'rbm-fh-theme' ),
+            'settings_label' => __( 'Category Color', <YOUR_TEXT_DOMAIN> ),
             'type' => 'colorpicker',
         )
     );
@@ -112,7 +110,7 @@ function rbm_fh_category_edit_form_fields( $term, $taxonomy ) {
      */
     add_filter( 'rbm_fh_category_extra_meta_fields', function( $fields ) use ( $term ) {
 
-        $rbm_fh_prefix = rbm_fh()->instance['ID'];
+        $rbm_fh_prefix = your_rbm_fh_prefix()->instance['ID'];
 
         foreach ( $fields as &$field ) {
 
@@ -145,7 +143,7 @@ function rbm_fh_save_term_meta( $term_id ) {
 
     if ( ! check_admin_referer( 'rbm_fh_save_category_term_meta', 'rbm_fh_term_meta_nonce' ) ) return;
 
-    $rbm_fh_prefix = rbm_fh()->instance['ID'];
+    $rbm_fh_prefix = your_rbm_fh_prefix()->instance['ID'];
     $fields = rbm_fh_category_extra_meta_fields();
 
     foreach ( $fields as $field ) {
