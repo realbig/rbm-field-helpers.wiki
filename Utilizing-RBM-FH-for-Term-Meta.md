@@ -182,7 +182,9 @@ function rbm_fh_save_term_meta( $term_id ) {
 }
 ```
 
-To make the any Field Descriptions look more "native", you will want to add the following under `rbm-field-helpers/fields/views.php` as a template override in your Plugin/Theme:
+---
+
+To make the any Field Descriptions look more "native", you will want to add the following under `rbm-field-helpers/fields/views/field-description.php` as a template override in your Plugin/Theme:
 
 ```
 <?php
