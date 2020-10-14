@@ -23,14 +23,6 @@ function rbm_fh_category_extra_meta_register() {
         'rbm-fh-category', // Page Slug.
     );
 
-    $fields = array(
-        array(
-            'name' => 'color',
-            'settings_label' => __( 'Category Color', <YOUR_TEXT_DOMAIN> ),
-            'type' => 'colorpicker',
-        )
-    );
-
     $fields = rbm_fh_category_extra_meta_fields();
 
     foreach ( $fields as $field ) {
