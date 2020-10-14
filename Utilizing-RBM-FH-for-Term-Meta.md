@@ -18,8 +18,8 @@ function rbm_fh_category_extra_meta_register() {
 
     add_settings_section(
         'main', // Settings Section
-	__return_null(),
-	__return_null(),
+		__return_null(),
+		__return_null(),
         'rbm-fh-category', // Page Slug.
     );
 
@@ -29,10 +29,16 @@ function rbm_fh_category_extra_meta_register() {
 			
         $field = wp_parse_args( $field, array(
             'settings_label' => '',
+            'description_tip' => false,
             'option_field' => true, // We're saving as Term Meta manually, but this will stop the Post Meta-related stuff from firing off
         ) );
+
+        if ( isset( $field['label'] ) && $field['label'] ) {
+            $field['settings_label'] = $field['label'];
+            unset( $field['label'] );
+        }
         
-        $callback = ( is_callable( 'your_rbm_fh_prefix_do_field_' . $field['type'] ) ? 'your_rbm_fh_prefix_do_field_' . $field['type'] : ( ( is_callable( 'your_rbm_fh_prefix_missing_callback' ) ? 'your_rbm_fh_prefix_missing_callback' : '' ) ) );
+        $callback = ( is_callable( 'rbm_fh_do_field_' . $field['type'] ) ? 'rbm_fh_do_field_' . $field['type'] : ( ( is_callable( 'rbm_fh_missing_callback' ) ? 'rbm_fh_missing_callback' : '' ) ) );
         
         add_settings_field(
             $field['name'],
@@ -58,7 +64,7 @@ function rbm_fh_category_extra_meta_fields() {
     $fields = array(
         array(
             'name' => 'color',
-            'settings_label' => __( 'Category Color', <YOUR_TEXT_DOMAIN> ),
+            'label' => __( 'Category Color', <YOUR_TEXT_DOMAIN> ),
             'type' => 'colorpicker',
         )
     );
@@ -67,7 +73,7 @@ function rbm_fh_category_extra_meta_fields() {
 
 }
 
-add_action( 'category_add_form_fields', 'rbm_fh_category_output_term_meta_fields' );
+add_action( 'category_add_form_fields', 'rbm_fh_category_add_form_fields' );
 
 /**
  * Outputs the generated Term Meta settings
@@ -75,11 +81,24 @@ add_action( 'category_add_form_fields', 'rbm_fh_category_output_term_meta_fields
  * @since   {{VERSION}}
  * @return  void
  */
-function rbm_fh_category_output_term_meta_fields() {
+function rbm_fh_category_add_form_fields() {
 
-    rbm_fh_category_extra_meta_register();
+    $fields = rbm_fh_category_extra_meta_fields();
 
-    do_settings_sections( 'rbm-fh-category' );
+    foreach ( $fields as $field ) {
+			
+        $field = wp_parse_args( $field, array(
+            'description_tip' => false,
+            'option_field' => true, // We're saving as Term Meta manually, but this will stop the Post Meta-related stuff from firing off
+        ) );
+
+        $callback = ( is_callable( 'rbm_fh_do_field_' . $field['type'] ) ? 'rbm_fh_do_field_' . $field['type'] : ( ( is_callable( 'rbm_fh_missing_callback' ) ? 'rbm_fh_missing_callback' : '' ) ) );
+
+        echo '<div class="form-field">';
+            $callback( $field );
+        echo '</div>';
+
+    }
 
     wp_nonce_field( 'rbm_fh_save_category_term_meta', 'rbm_fh_term_meta_nonce' );
 
@@ -109,7 +128,7 @@ function rbm_fh_category_edit_form_fields( $term, $taxonomy ) {
      */
     add_filter( 'rbm_fh_category_extra_meta_fields', function( $fields ) use ( $term ) {
 
-        $rbm_fh_prefix = your_rbm_fh_prefix()->instance['ID'];
+        $rbm_fh_prefix = rbm_fh()->instance['ID'];
 
         foreach ( $fields as &$field ) {
 
@@ -123,7 +142,11 @@ function rbm_fh_category_edit_form_fields( $term, $taxonomy ) {
 
     } );
 
-    rbm_fh_category_output_term_meta_fields();
+    rbm_fh_category_extra_meta_register();
+
+    do_settings_sections( 'rbm-fh-category' );
+
+    wp_nonce_field( 'rbm_fh_save_category_term_meta', 'rbm_fh_term_meta_nonce' );
 
 }
 
@@ -142,7 +165,7 @@ function rbm_fh_save_term_meta( $term_id ) {
 
     if ( ! check_admin_referer( 'rbm_fh_save_category_term_meta', 'rbm_fh_term_meta_nonce' ) ) return;
 
-    $rbm_fh_prefix = your_rbm_fh_prefix()->instance['ID'];
+    $rbm_fh_prefix = rbm_fh()->instance['ID'];
     $fields = rbm_fh_category_extra_meta_fields();
 
     foreach ( $fields as $field ) {
