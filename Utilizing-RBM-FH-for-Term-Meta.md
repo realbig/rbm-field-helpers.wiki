@@ -1,3 +1,10 @@
+This example was specifically written for the built-in `category` Taxonomy. Look at the following Actions to modify this for our Taxonomies:
+
+- https://developer.wordpress.org/reference/hooks/taxonomy_edit_form_fields/
+- https://developer.wordpress.org/reference/hooks/taxonomy_add_form_fields/
+- https://developer.wordpress.org/reference/hooks/created_taxonomy/
+- https://developer.wordpress.org/reference/hooks/edited_taxonomy/
+
 ```
 <?php
 
